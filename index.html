@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMARTS for Revit</title>
+<meta name="description" content="Free, open-source sheet, model and QA tools for Autodesk Revit 2022–2027.">
+<meta property="og:title" content="SMARTS for Revit">
+<meta property="og:description" content="Free, open-source sheet, model and QA tools for Autodesk Revit 2022–2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smarts-revit.github.io/">
+<meta property="og:image" content="https://smarts-revit.github.io/img/banner.png">
+<meta name="theme-color" content="#0a3f34">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--ink:light-dark(#16201c,#e6eeea);--soft:light-dark(#46524c,#b3c1ba);--line:light-dark(#d3dcd5,#2c3934);--brand:light-dark(#0f6b57,#4cc3a0);--deep:#0a3f34;--night:#0b2b25;--mint:#8fe0c6;--brass:#d8b872;--pale:#e6f2ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700}
+h3{font-size:24px;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.band{padding:clamp(48px,6vw,88px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.dark{background:linear-gradient(115deg,var(--deep),var(--night) 65%);color:var(--pale)}
+.dark a{color:var(--mint)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding-bottom:clamp(28px,4vw,56px)}
+nav a{color:var(--pale)!important;text-decoration:none;padding:10px 0;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin-right:auto}
+nav img{width:42px;height:42px;border-radius:9px}
+#top{padding-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p{margin-top:20px;font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--brass)}
+.btn.main{background:var(--brass);color:#1b1a10!important}
+.btn.main:hover{background:#e6cb8c}
+.btn.alt{color:var(--brass)!important}
+.btn.alt:hover{background:#ffffff14}
+.hero .note{font-size:15px;margin-top:16px;color:#b9d2c9}
+figure{margin:0}
+#plan{display:block;width:100%;height:auto}
+#plan text{font-family:Barlow,"Segoe UI",sans-serif}
+#plan g[data-k]{transition:opacity .25s}
+#plan g.off{opacity:0}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.keys button{font:500 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #8fe0c666;background:none;color:var(--pale);cursor:pointer}
+.keys button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#08251d}
+figcaption{font-size:15px;color:#b9d2c9;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,44px);margin:36px 0 0;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--brand);padding-top:14px;color:var(--soft)}
+.steps b{display:block;color:var(--ink);font-size:21px;font-weight:600}
+.ribbon{margin-top:44px;border:1px solid var(--line);border-radius:8px;background:light-dark(#f2f4f1,#161e1b);overflow:hidden}
+.ribbon strong{display:inline-block;background:var(--brand);color:light-dark(#fff,#08251d);padding:7px 20px;font-weight:600}
+.ribbon ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px 6px;margin:0;padding:20px 12px;list-style:none;text-align:center;font-size:15px;line-height:1.2}
+.ribbon img{display:block;width:32px;height:32px;margin:0 auto 8px}
+#tools{background:light-dark(#e4f1ec,#13201b)}
+.group{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:16px clamp(24px,4vw,64px);padding-top:26px;margin-top:40px;border-top:2px solid var(--brand)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,3vw,48px);margin:0}
+dt{font-weight:600;font-size:19px}
+dd{margin:3px 0 0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px)}
+ol.do{margin:28px 0 0;padding:0;list-style:none;counter-reset:n}
+ol.do li{counter-increment:n;position:relative;padding:0 0 26px 62px}
+ol.do li::before{content:counter(n);position:absolute;left:0;top:-3px;width:40px;height:40px;border:2px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-weight:600}
+ol.do li:not(:last-child)::after{content:"";position:absolute;left:19px;top:41px;bottom:5px;border-left:2px dashed var(--brass);opacity:.6}
+ol.do b{display:block;font-size:20px;font-weight:600}
+.warn{align-self:start;border:2px solid var(--brass);border-radius:8px;padding:26px}
+.warn p{margin-top:10px}
+.dark .btn{margin-top:4px}
+.open p{margin-top:16px;color:var(--soft)}
+.open h3{margin-bottom:-6px}
+footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer div{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer nav{padding:0;gap:0 22px}footer nav a{color:var(--brand)!important}
+@media(max-width:900px){.ribbon ul{grid-template-columns:repeat(5,minmax(0,1fr))}.hero,.cols,.group{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}nav .logo{width:100%}.go .btn{flex:1 1 100%;justify-content:center}.ribbon ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#plan g[data-k]{transition:none}}
+</style>
+</head>
+<body>
+<header class="band dark" id="top"><div class="in">
+<nav aria-label="Main"><a class="logo" href="#top"><img src="img/logo.png" alt="">SMARTS</a><a href="#tools">Tools</a><a href="#install">Install</a><a href="#open">Open source</a><a href="https://github.com/smarts-revit/smarts-revit">GitHub</a></nav>
+<div class="hero">
+<div>
+<h1>Free tools for the repetitive jobs in Revit</h1>
+<p>SMARTS handles sheets, tags, dimensions, clashes, exports and model checks in bulk, from one ribbon tab. It works with Autodesk® Revit® 2022–2027.</p>
+<div class="go"><a class="btn main" href="https://github.com/smarts-revit/smarts-revit/releases/download/v1.0.0/SMARTS_Setup.exe">Download for Windows</a><a class="btn alt" href="https://github.com/smarts-revit/smarts-revit">View the source</a></div>
+<p class="note">Version 1.0.0, an early release. 2 MB, no admin rights needed.</p>
+</div>
+<figure>
+<svg id="plan" viewBox="0 0 760 590" role="img" aria-label="Floor plan with room tags, dimensions and service openings added by SMARTS tools"></svg>
+<div class="keys" role="group" aria-label="Turn tools on and off on the plan"></div>
+<figcaption>Switch a tool off to see the drawing without it. This is an illustration, not a Revit screenshot.</figcaption>
+</figure>
+</div></div></header>
+
+<main>
+<section class="band"><div class="in">
+<h2>Most tools work the same way</h2>
+<ol class="steps"><li><b>Scan</b>The tool reads your model.</li><li><b>Review</b>You see a list of what it found.</li><li><b>Tick</b>You choose exactly what to change.</li><li><b>Run</b>It does the work. Ctrl+Z undoes most changes.</li></ol>
+<div class="ribbon"><strong>SMARTS</strong><ul id="rib"></ul></div>
+</div></section>
+
+<section class="band" id="tools"><div class="in">
+<h2>What’s in the suite</h2>
+<div id="list"></div>
+</div></section>
+
+<section class="band dark" id="install"><div class="in cols">
+<div><h2>Install it in three steps</h2>
+<ol class="do"><li><b>Close Revit</b>The installer won’t run while Revit is open.</li><li><b>Download and run SMARTS_Setup.exe</b>It installs for your Windows user only.</li><li><b>Start Revit and open the SMARTS tab</b>If Revit asks about an unknown publisher, choose Always Load.</li></ol>
+<a class="btn main" href="https://github.com/smarts-revit/smarts-revit/releases/download/v1.0.0/SMARTS_Setup.exe">Download for Windows</a></div>
+<div class="warn"><h3>Before you use it on a live project</h3>
+<p>These tools can change many elements at once. Try them on a copy of your model first, and keep backups.</p>
+<p>This is an early release that hasn’t been fully tested in every Revit version.</p>
+<p>The installer isn’t code-signed, so Windows may show a warning. The <a href="https://github.com/smarts-revit/smarts-revit/releases/tag/v1.0.0">release page</a> has a checksum you can compare.</p></div>
+</div></section>
+
+<section class="band open" id="open"><div class="in">
+<h2>Free to use, change and share</h2>
+<div class="cols" style="margin-top:28px">
+<div><h3>Open source under the MIT licence</h3><p>You can use SMARTS at work, read the code and build it yourself. You don’t need Revit to build it.</p><p><a href="https://github.com/smarts-revit/smarts-revit#build-it-yourself">See how to build it</a></p></div>
+<div><h3>Found a problem or want a tool?</h3><p>Open an issue with your Revit version, the tool name and what happened. Please don’t attach confidential project files.</p><p><a href="https://github.com/smarts-revit/smarts-revit/issues">Open an issue on GitHub</a></p></div>
+</div></div></section>
+</main>
+
+<footer><div class="in"><p>Autodesk and Revit are registered trademarks of Autodesk, Inc. SMARTS is an independent project, not affiliated with or endorsed by Autodesk.</p>
+<nav aria-label="Footer"><a href="https://github.com/smarts-revit/smarts-revit">GitHub</a><a href="https://www.linkedin.com/company/smarts-revit/">LinkedIn</a><a href="https://github.com/smarts-revit/smarts-revit/blob/main/LICENSE">MIT licence</a></nav></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ribbon=[['realtime','Clash Detection'],['delete','View & Sheet Manager'],['health','Health & Reporting'],['sync_guard','Sync Guard'],['autonumber','Drafting Automation'],['workset_enforcer','Workset Enforcer'],['coord','Extract Coords'],['omni_join','OmniJoin Manager'],['mep_opening','MEP Voids'],['schedule','Schedule Sync'],['room_to_space','Room to Space'],['shared_param','Shared Parameters'],['batch_export','Batch Exporter'],['family_manager','Library Manager']];
+$('#rib').innerHTML=ribbon.map(([i,n])=>`<li><img src="img/${i}.png" alt="">${n.replace('&','&amp;')}</li>`).join('');
+const groups=[
+['Views and sheets',[['View & Sheet Manager','Purge unused views, assign templates in bulk, manage colour filters and revisions, and generate sheets, also from Excel.'],['Rename Views','Add a prefix, suffix or sheet number, find and replace, and set the title on sheet.'],['Rename Elements','Rename families, materials, line styles, line patterns and fill patterns, with a preview of each.'],['Linked Annotation','Hide levels, grids and other annotation from linked models, in many views at once.'],['Batch Exporter','Export sheets and views to PDF and DWG with your own file naming.']]],
+['Drafting',[['Auto Tag & Number','Number elements and place tags that don’t overlap.'],['Auto Dimension','Dimension grids, levels, walls and MEP runs.'],['Type Mark Sequencer','Give types their marks in sequence.']]],
+['Coordination',[['Clash Detection','Run, review, isolate and export clashes, with optional live monitoring.'],['MEP Voids','Create openings where services cross walls and floors.'],['OmniJoin','Join, unjoin or switch join order between two categories.'],['Room to Space','Create MEP spaces from the rooms in a linked model.'],['Extract Coordinates','Write the X, Y and Z of elements to parameters.']]],
+['Model health and data',[['Health & Reporting','Check warnings, links, CAD, views, families and naming. Export the data for Power BI, Tableau or Excel.'],['Schedule Sync','Edit schedules in Excel and bring the changes back.'],['Shared Parameters','Bind shared parameters in bulk, or load them from Excel.'],['Workset Enforcer','Create worksets and assign elements to them by rule.'],['Family Manager','Save loaded families to folders, upgrade old libraries and find duplicates. On the ribbon it’s called Library Manager.'],['Sync Guard','Back up work that isn’t synced yet, and offer to recover it after a crash.']]]];
+$('#list').innerHTML=groups.map(([g,t])=>`<div class="group"><h3>${g}</h3><dl>${t.map(([n,d])=>`<div><dt>${n.replace('&','&amp;')}</dt><dd>${d}</dd></div>`).join('')}</dl></div>`).join('');
+
+// Floor plan, drawn in layers
+const X=[100,310,530,680],Y=[120,310,470];
+const L=(x1,y1,x2,y2,a='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${a}/>`;
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${a}>${t}</text>`;
+const grid=X.map((x,i)=>L(x,62,x,496,'stroke-dasharray="16 4 3 4"')+`<circle cx="${x}" cy="44" r="18"/>`+T(x,50,'ABCD'[i],'class="gt"')).join('')
+ +Y.map((y,i)=>L(56,y,704,y,'stroke-dasharray="16 4 3 4"')+`<circle cx="38" cy="${y}" r="18"/>`+T(38,y+6,i+1,'class="gt"')).join('');
+const wall='M100 120H680V470H610M555 470H100V120M310 120V205M310 260V310M310 310V385M310 440V470M530 120V180M530 235V470M310 310H390M445 310H530';
+const doors='M310 205H255A55 55 0 0 0 310 260M310 385H365A55 55 0 0 1 310 440M530 180H585A55 55 0 0 1 530 235M390 310V255A55 55 0 0 1 445 310M555 470V415A55 55 0 0 1 610 470';
+const rooms=[[190,190,'Office','101'],[418,170,'Meeting','102'],[628,300,'Lobby','103'],[440,415,'Store','104']];
+const tags=rooms.map(([x,y,n,k])=>T(x,y,n,'font-size="19" font-weight="600" fill="#e6f2ee"')+`<rect x="${x-24}" y="${y+9}" width="48" height="25" rx="3" fill="none" stroke="#8fe0c6"/>`+T(x,y+27,k,'font-size="16" fill="#8fe0c6"')).join('')
+ +[[232,240,1],[385,418,2],[606,196,3],[418,240,4],[583,398,5]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="13" fill="#0b2b25" stroke="#8fe0c6"/>`+T(x,y+5,n,'font-size="14" fill="#8fe0c6"')).join('');
+const tick=(x,y)=>L(x-6,y+6,x+6,y-6,'stroke-width="2.5"');
+const dims=L(100,534,680,534)+X.map(x=>L(x,504,x,542)+tick(x,534)).join('')+[[205,'4200'],[420,'4400'],[605,'3000']].map(([x,t])=>T(x,526,t,'class="dt"')).join('')
+ +L(100,568,680,568)+[100,680].map(x=>L(x,542,x,576)+tick(x,568)).join('')+T(390,561,'11600','class="dt"')
+ +L(732,120,732,470)+Y.map(y=>L(712,y,740,y)+tick(732,y)).join('')+[[215,'3800'],[390,'3200']].map(([y,t])=>`<text class="dt" text-anchor="middle" transform="translate(725 ${y}) rotate(-90)">${t}</text>`).join('');
+const duct=`<path d="M100 340H530V372H100Z" fill="#8fe0c61f" stroke="#8fe0c6" stroke-dasharray="7 5"/>`+T(200,362,'Duct','font-size="15" fill="#b9d2c9"');
+const voids=[[310],[530]].map(([x])=>`<rect x="${x-13}" y="332" width="26" height="48" fill="#0b2b25" stroke="#d8b872" stroke-width="3"/>`+L(x-13,332,x+13,380,'stroke="#d8b872" stroke-width="2"')+L(x+13,332,x-13,380,'stroke="#d8b872" stroke-width="2"')).join('');
+const link=[128,342,498,652].map((x,i)=>L(x,84,x,500,'stroke-dasharray="10 4"')+`<circle cx="${x}" cy="70" r="14" fill="#0a3f34"/>`+T(x,75,'L'+(i+1),'font-size="13" fill="#f0a08c" stroke="none"')).join('')+[148,284,446].map(y=>L(66,y,716,y,'stroke-dasharray="10 4"')).join('');
+$('#plan').innerHTML=`<style>.gt{font-size:17px;fill:#d8b872;stroke:none}.dt{font-size:16px;fill:#e6d3a3;stroke:none}</style>
+<g fill="none" stroke="#d8b872" stroke-opacity=".75">${grid}</g>${duct}
+<path d="${wall}" fill="none" stroke="#8fe0c6" stroke-width="9" stroke-linecap="square"/><path d="${doors}" fill="none" stroke="#8fe0c6" stroke-width="1.6"/>
+<g data-k="void">${voids}</g><g data-k="dim" stroke="#d8b872" fill="none">${dims}</g><g data-k="tag">${tags}</g><g data-k="link" class="off" stroke="#f0a08c" fill="none" stroke-width="1.6">${link}</g>`;
+const keys=[['tag','Auto Tag & Number'],['dim','Auto Dimension'],['void','MEP Voids'],['link','Hide linked annotation']];
+$('.keys').innerHTML=keys.map(([k,n])=>`<button type="button" id="k-${k}" aria-pressed="true">${n.replace('&','&amp;')}</button>`).join('');
+for(const [k] of keys)$('#k-'+k).onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$(`#plan [data-k=${k}]`).classList.toggle('off',k==='link'?on:!on)};
+}
+</script>
+</body>
+</html>
