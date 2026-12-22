@@ -49,8 +49,6 @@ nav img{width:42px;height:42px;border-radius:9px}
 figure{margin:0}
 #plan{display:block;width:100%;height:auto}
 #plan text{font-family:Barlow,"Segoe UI",sans-serif}
-#plan g[data-k]{transition:opacity .25s}
-#plan g.off{opacity:0}
 .keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .keys button{font:500 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #8fe0c666;background:none;color:var(--pale);cursor:pointer}
 .keys button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#08251d}
@@ -83,11 +81,59 @@ footer div{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-betwe
 footer nav{padding:0;gap:0 22px}footer nav a{color:var(--brand)!important}
 @media(max-width:900px){.ribbon ul{grid-template-columns:repeat(5,minmax(0,1fr))}.hero,.cols,.group{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}nav .logo{width:100%}.go .btn{flex:1 1 100%;justify-content:center}.ribbon ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#plan g[data-k]{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Motion */
+#bar{position:fixed;inset:0 0 auto;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:0 0;z-index:5}
+#top{position:relative;isolation:isolate;overflow:clip}
+#mesh,#glow{position:absolute;z-index:-1;pointer-events:none}
+#mesh{inset:-60px;background:linear-gradient(#8fe0c612 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#8fe0c612 1px,transparent 1px) 0 0/56px 56px;mask-image:radial-gradient(ellipse at 65% 45%,#000 10%,transparent 72%)}
+#glow{left:-380px;top:-380px;width:760px;height:760px;background:radial-gradient(circle,#4cc3a02e,transparent 66%);will-change:transform}
+#plan{overflow:visible;touch-action:pan-y}
+#plan .i,#plan .h{transform-box:fill-box}
+#plan .i{transform-origin:center;transition:transform .5s cubic-bezier(.2,1.5,.4,1) var(--d),opacity .28s var(--d)}
+#plan .off .i{opacity:0;transform:scale(.4);transition-timing-function:ease-in}
+#plan .h{transform-origin:0 50%;transition:transform .83s linear .08s}
+#plan .off .h{transform:scaleX(0);transform-origin:100% 50%}
+#beam{opacity:0}
+@media(hover:none){.mouse{display:none}}
+#cross{opacity:0;transition:opacity .25s}
+#cross.on{opacity:1}
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active,.keys button:active{transform:scale(.97)}
+.btn.main::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:translateX(-130%)}
+.btn.main:hover::after{transform:translateX(330%);transition:transform .8s cubic-bezier(.3,.6,.3,1)}
+.keys button{transition:background .3s,color .3s,border-color .3s,transform .2s}
+.keys button:hover{border-color:var(--mint)}
+.steps li{border-color:transparent;position:relative}
+.steps li::before{content:"";position:absolute;inset:-3px 0 auto;height:3px;background:var(--brand);transform-origin:0 0}
+.ribbon li{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ribbon li:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:no-preference){
+.wall,.door{animation:draw 1.5s cubic-bezier(.6,0,.2,1) backwards}
+.door{animation-duration:.8s;animation-delay:.9s}
+.grid{animation:fade 1s .1s backwards}
+.duct path{animation:flow 1.4s linear infinite}
+.duct{animation:fade .6s 1s backwards}
+.hero h1,.hero p,.go{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1+p{animation-delay:.1s}.go{animation-delay:.2s}.hero .note{animation-delay:.3s}
+.still *{animation-play-state:paused!important}
+@supports(animation-timeline:view()){
+#bar{animation:grow linear both;animation-timeline:scroll()}
+main h2,.group h3,dl>div,.ribbon,ol.do li,.warn,.open .cols>div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+.steps li::before{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+}}
+@media(prefers-reduced-motion:reduce){#plan .i,#plan .h,.btn,.btn.main::after,.keys button,.ribbon li{transition:none!important}}
+@keyframes draw{from{stroke-dasharray:1 1.1;stroke-dashoffset:1.03}to{stroke-dasharray:1 1.1;stroke-dashoffset:0}}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="band dark" id="top"><div class="in">
+<div id="bar"></div>
+<header class="band dark" id="top"><div id="mesh"></div><div id="glow"></div><div class="in">
 <nav aria-label="Main"><a class="logo" href="#top"><img src="img/logo.png" alt="">SMARTS</a><a href="#tools">Tools</a><a href="#install">Install</a><a href="#open">Open source</a><a href="https://github.com/smarts-revit/smarts-revit">GitHub</a></nav>
 <div class="hero">
 <div>
@@ -99,7 +145,7 @@ footer nav{padding:0;gap:0 22px}footer nav a{color:var(--brand)!important}
 <figure>
 <svg id="plan" viewBox="0 0 760 590" role="img" aria-label="Floor plan with room tags, dimensions and service openings added by SMARTS tools"></svg>
 <div class="keys" role="group" aria-label="Turn tools on and off on the plan"></div>
-<figcaption>Switch a tool off to see the drawing without it. This is an illustration, not a Revit screenshot.</figcaption>
+<figcaption>Switch a tool off to see the drawing without it.<span class="mouse"> Move over the plan to read coordinates.</span> This is an illustration, not a Revit screenshot.</figcaption>
 </figure>
 </div></div></header>
 
@@ -157,22 +203,60 @@ const grid=X.map((x,i)=>L(x,62,x,496,'stroke-dasharray="16 4 3 4"')+`<circle cx=
 const wall='M100 120H680V470H610M555 470H100V120M310 120V205M310 260V310M310 310V385M310 440V470M530 120V180M530 235V470M310 310H390M445 310H530';
 const doors='M310 205H255A55 55 0 0 0 310 260M310 385H365A55 55 0 0 1 310 440M530 180H585A55 55 0 0 1 530 235M390 310V255A55 55 0 0 1 445 310M555 470V415A55 55 0 0 1 610 470';
 const rooms=[[190,190,'Office','101'],[418,170,'Meeting','102'],[628,300,'Lobby','103'],[440,415,'Store','104']];
-const tags=rooms.map(([x,y,n,k])=>T(x,y,n,'font-size="19" font-weight="600" fill="#e6f2ee"')+`<rect x="${x-24}" y="${y+9}" width="48" height="25" rx="3" fill="none" stroke="#8fe0c6"/>`+T(x,y+27,k,'font-size="16" fill="#8fe0c6"')).join('')
- +[[232,240,1],[385,418,2],[606,196,3],[418,240,4],[583,398,5]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="13" fill="#0b2b25" stroke="#8fe0c6"/>`+T(x,y+5,n,'font-size="14" fill="#8fe0c6"')).join('');
+// Each item appears or clears as the scan beam (40 to 740 in one second) reaches its x position
+const I=(x,m)=>`<g class="i" style="--d:${((x-40)/700).toFixed(2)}s">${m}</g>`;
+const H=(x1,y,x2,a='')=>L(x1,y,x2,y,'class="h" '+a);
+const tags=rooms.map(([x,y,n,k])=>I(x,T(x,y,n,'font-size="19" font-weight="600" fill="#e6f2ee"')+`<rect x="${x-24}" y="${y+9}" width="48" height="25" rx="3" fill="none" stroke="#8fe0c6"/>`+T(x,y+27,k,'font-size="16" fill="#8fe0c6"'))).join('')
+ +[[232,240,1],[385,418,2],[606,196,3],[418,240,4],[583,398,5]].map(([x,y,n])=>I(x,`<circle cx="${x}" cy="${y}" r="13" fill="#0b2b25" stroke="#8fe0c6"/>`+T(x,y+5,n,'font-size="14" fill="#8fe0c6"'))).join('');
 const tick=(x,y)=>L(x-6,y+6,x+6,y-6,'stroke-width="2.5"');
-const dims=L(100,534,680,534)+X.map(x=>L(x,504,x,542)+tick(x,534)).join('')+[[205,'4200'],[420,'4400'],[605,'3000']].map(([x,t])=>T(x,526,t,'class="dt"')).join('')
- +L(100,568,680,568)+[100,680].map(x=>L(x,542,x,576)+tick(x,568)).join('')+T(390,561,'11600','class="dt"')
- +L(732,120,732,470)+Y.map(y=>L(712,y,740,y)+tick(732,y)).join('')+[[215,'3800'],[390,'3200']].map(([y,t])=>`<text class="dt" text-anchor="middle" transform="translate(725 ${y}) rotate(-90)">${t}</text>`).join('');
-const duct=`<path d="M100 340H530V372H100Z" fill="#8fe0c61f" stroke="#8fe0c6" stroke-dasharray="7 5"/>`+T(200,362,'Duct','font-size="15" fill="#b9d2c9"');
-const voids=[[310],[530]].map(([x])=>`<rect x="${x-13}" y="332" width="26" height="48" fill="#0b2b25" stroke="#d8b872" stroke-width="3"/>`+L(x-13,332,x+13,380,'stroke="#d8b872" stroke-width="2"')+L(x+13,332,x-13,380,'stroke="#d8b872" stroke-width="2"')).join('');
-const link=[128,342,498,652].map((x,i)=>L(x,84,x,500,'stroke-dasharray="10 4"')+`<circle cx="${x}" cy="70" r="14" fill="#0a3f34"/>`+T(x,75,'L'+(i+1),'font-size="13" fill="#f0a08c" stroke="none"')).join('')+[148,284,446].map(y=>L(66,y,716,y,'stroke-dasharray="10 4"')).join('');
-$('#plan').innerHTML=`<style>.gt{font-size:17px;fill:#d8b872;stroke:none}.dt{font-size:16px;fill:#e6d3a3;stroke:none}</style>
-<g fill="none" stroke="#d8b872" stroke-opacity=".75">${grid}</g>${duct}
-<path d="${wall}" fill="none" stroke="#8fe0c6" stroke-width="9" stroke-linecap="square"/><path d="${doors}" fill="none" stroke="#8fe0c6" stroke-width="1.6"/>
-<g data-k="void">${voids}</g><g data-k="dim" stroke="#d8b872" fill="none">${dims}</g><g data-k="tag">${tags}</g><g data-k="link" class="off" stroke="#f0a08c" fill="none" stroke-width="1.6">${link}</g>`;
+const dims=H(100,534,680)+H(100,568,680)+X.map(x=>I(x,L(x,504,x,542)+tick(x,534))).join('')+[[205,'4200'],[420,'4400'],[605,'3000']].map(([x,t])=>I(x,T(x,526,t,'class="dt"'))).join('')
+ +[100,680].map(x=>I(x,L(x,542,x,576)+tick(x,568))).join('')+I(390,T(390,561,'11600','class="dt"'))
+ +I(732,L(732,120,732,470)+Y.map(y=>L(712,y,740,y)+tick(732,y)).join('')+[[215,'3800'],[390,'3200']].map(([y,t])=>`<text class="dt" text-anchor="middle" transform="translate(725 ${y}) rotate(-90)">${t}</text>`).join(''));
+const duct=`<g class="duct"><path d="M100 340H530M100 372H530" fill="none" stroke="#8fe0c6" stroke-dasharray="7 5"/><rect x="100" y="340" width="430" height="32" fill="#8fe0c61f"/>`+T(200,362,'Duct','font-size="15" fill="#b9d2c9"')+'</g>';
+const voids=[310,530].map(x=>I(x,`<rect x="${x-13}" y="332" width="26" height="48" fill="#0b2b25" stroke="#d8b872" stroke-width="3"/>`+L(x-13,332,x+13,380,'stroke="#d8b872" stroke-width="2"')+L(x+13,332,x-13,380,'stroke="#d8b872" stroke-width="2"'))).join('');
+const link=[148,284,446].map(y=>H(66,y,716,'stroke-dasharray="10 4"')).join('')+[128,342,498,652].map((x,i)=>I(x,L(x,84,x,500,'stroke-dasharray="10 4"')+`<circle cx="${x}" cy="70" r="14" fill="#0a3f34"/>`+T(x,75,'L'+(i+1),'font-size="13" fill="#f0a08c" stroke="none"'))).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,start=calm?'':'off';
+const spark=(path,dur)=>calm?'':`<g fill="#fff"><circle r="9" opacity=".18"/><circle r="3.2"/><animateMotion dur="${dur}s" begin="2.8s" repeatCount="indefinite" path="${path}"/></g>`;
+const plan=$('#plan');
+plan.innerHTML=`<style>.gt{font-size:17px;fill:#d8b872;stroke:none}.dt{font-size:16px;fill:#e6d3a3;stroke:none}</style>
+<defs><linearGradient id="tail"><stop stop-color="#8fe0c6" stop-opacity="0"/><stop offset="1" stop-color="#8fe0c6" stop-opacity=".38"/></linearGradient></defs>
+<g class="grid" fill="none" stroke="#d8b872" stroke-opacity=".75">${grid}</g>${duct}
+<path class="wall" pathLength="1" d="${wall}" fill="none" stroke="#8fe0c6" stroke-width="9" stroke-linecap="square"/><path class="door" pathLength="1" d="${doors}" fill="none" stroke="#8fe0c6" stroke-width="1.6"/>
+${spark('M100 120H680V470H100Z',11)}
+<g data-k="void" class="${start}">${voids}</g><g data-k="dim" class="${start}" stroke="#d8b872" fill="none">${dims}</g><g data-k="tag" class="${start}">${tags}</g><g data-k="link" class="${calm?'off':''}" stroke="#f0a08c" fill="none" stroke-width="1.6">${link}</g>
+<g id="beam"><rect x="-120" y="84" width="120" height="430" fill="url(#tail)"/><path d="M0 74V524" stroke="#e6fff6" stroke-width="2.5"/></g>
+<g id="cross"><path id="cx" d="M0 84V514" stroke="#fff" stroke-opacity=".55"/><path id="cy" d="M66 0H716" stroke="#fff" stroke-opacity=".55"/><g id="cl"><circle r="5" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="12" y="-40" width="142" height="28" rx="4" fill="#fff"/><text id="ct" x="83" y="-20" text-anchor="middle" font-size="16" font-weight="600" fill="#0a3f34"></text></g></g>`;
+const layer=k=>$(`#plan [data-k=${k}]`);
+let run;
+const sweep=()=>{if(calm)return;run?.cancel();run=$('#beam').animate([{transform:'translateX(40px)',opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.9},{transform:'translateX(740px)',opacity:0}],1000)};
 const keys=[['tag','Auto Tag & Number'],['dim','Auto Dimension'],['void','MEP Voids'],['link','Hide linked annotation']];
 $('.keys').innerHTML=keys.map(([k,n])=>`<button type="button" id="k-${k}" aria-pressed="true">${n.replace('&','&amp;')}</button>`).join('');
-for(const [k] of keys)$('#k-'+k).onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$(`#plan [data-k=${k}]`).classList.toggle('off',k==='link'?on:!on)};
+let ready=calm;
+const finish=()=>{if(ready)return;ready=true;for(const [k] of keys)layer(k).classList.toggle('off',k==='link');sweep()};
+if(!calm)setTimeout(finish,1700);
+for(const [k] of keys)$('#k-'+k).onclick=e=>{finish();const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);layer(k).classList.toggle('off',k==='link'?on:!on);sweep()};
+
+// Pointer: glow and mesh drift, and a live coordinate readout on the plan (20 mm per unit, origin at A-3)
+const top=$('#top'),glow=$('#glow'),mesh=$('#mesh'),cross=$('#cross');
+let gx=top.clientWidth*.7,gy=300,tx=gx,ty=gy,px=390,py=290,qx=px,qy=py,raf=0;
+const place=()=>{glow.style.transform=`translate3d(${gx}px,${gy}px,0)`;mesh.style.transform=`translate3d(${(gx/top.clientWidth-.5)*-28}px,${(gy/top.clientHeight-.5)*-28}px,0)`;
+ $('#cx').setAttribute('transform',`translate(${px} 0)`);$('#cy').setAttribute('transform',`translate(0 ${py})`);$('#cl').setAttribute('transform',`translate(${px} ${py})`);
+ const flip=px>540;$('#cl rect').setAttribute('x',flip?-154:12);$('#ct').setAttribute('x',flip?-83:83);
+ $('#ct').textContent=`X ${Math.round((px-100)*2)*10}  Y ${Math.round((470-py)*2)*10}`};
+let last=0;
+const step=t=>{const f=1-Math.exp(-Math.min(50,t-last||16)/90),h=1-Math.exp(-Math.min(50,t-last||16)/35);last=t;
+ gx+=(tx-gx)*f;gy+=(ty-gy)*f;px+=(qx-px)*h;py+=(qy-py)*h;place();
+ raf=Math.abs(tx-gx)+Math.abs(ty-gy)+Math.abs(qx-px)+Math.abs(qy-py)>.4?requestAnimationFrame(step):0};
+place();
+if(matchMedia('(hover:hover)').matches){
+ top.addEventListener('pointermove',e=>{const r=top.getBoundingClientRect();if(!calm){tx=e.clientX-r.left;ty=e.clientY-r.top}
+  const v=plan.getBoundingClientRect(),x=(e.clientX-v.left)*760/v.width,y=(e.clientY-v.top)*590/v.height,on=x>66&&x<716&&y>84&&y<514;
+  if(on){if(!cross.classList.contains('on')||calm){px=x;py=y}qx=x;qy=y}
+  cross.classList.toggle('on',on);if(!raf){last=performance.now();raf=requestAnimationFrame(step)}});
+ top.addEventListener('pointerleave',()=>cross.classList.remove('on'));
+}
+// Rest while the hero is off screen
+new IntersectionObserver(([e])=>{top.classList.toggle('still',!e.isIntersecting);e.isIntersecting?plan.unpauseAnimations():plan.pauseAnimations()}).observe(top);
 }
 </script>
 </body>
